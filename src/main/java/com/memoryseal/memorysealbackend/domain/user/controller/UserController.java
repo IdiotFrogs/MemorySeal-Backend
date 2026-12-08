@@ -26,7 +26,7 @@ import java.io.IOException;
 @RequestMapping(value = "/users")
 @RequiredArgsConstructor
 @Tag(name = "User")
-public class    UserController {
+public class UserController {
     private final UserService userService;
 
     /*
