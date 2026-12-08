@@ -55,7 +55,10 @@ public class TimeCapsuleContentController {
                     examples = {
                             @ExampleObject(name = "타임캡슐을 찾을 수 없음", value = "{\"status\": \"404\", \"error\": \"TIMECAPSULE_NOT_FOUND\", \"message\": \"타임캡슐을 찾을 수 없습니다.\", \"path\": \"/api/time-capsule-content/{timeCapsuleId}\"}"),
                             @ExampleObject(name = "사용자를 찾을 수 없음", value = "{\"status\": \"404\", \"error\": \"USER_NOT_FOUND\", \"message\": \"존재하지 않는 사용자 입니다.\", \"path\": \"/api/time-capsule-content/{timeCapsuleId}\"}")
-                    }))
+                    })),
+            @ApiResponse(responseCode = "409", description = "이미 묻힌 타임캡슐임",
+                    content = @Content(schema = @Schema(implementation = ErrorResponse.class),
+                    examples = @ExampleObject(value = "{\"status\": \"409\", \"error\": \"ALREADY_BURIED\", \"message\": \"이미 묻힌 타임캡슐입니다.\", \"path\": \"/api/time-capsule-content/{timeCapsuleId}\"}")))
     })
     public ResponseEntity<TimeCapsuleContentResDto> createContent(
             @Parameter(
