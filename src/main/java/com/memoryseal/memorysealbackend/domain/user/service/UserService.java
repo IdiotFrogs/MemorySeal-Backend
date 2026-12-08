@@ -78,7 +78,7 @@ public class UserService {
             throw new AuthException(ErrorCode.ALREADY_ONBOARDED);
         }
 
-        if(userJpaRepository.existsByNickname(nickname)) {
+        if(userJpaRepository.existsByNicknameAndIsOnboardingTrueAndIdNot(nickname, user.getId())) {
             throw new AuthException(ErrorCode.DUPLICATE_NICKNAME);
         }
 
@@ -152,6 +152,9 @@ public class UserService {
                 () -> new AuthException(ErrorCode.USER_NOT_FOUND)
         );
         if(nickname != null && !nickname.isBlank()) {
+            if(userJpaRepository.existsByNicknameAndIsOnboardingTrueAndIdNot(nickname, user.getId())) {
+                throw new AuthException(ErrorCode.DUPLICATE_NICKNAME);
+            }
             user.setNickname(nickname);
         }
 

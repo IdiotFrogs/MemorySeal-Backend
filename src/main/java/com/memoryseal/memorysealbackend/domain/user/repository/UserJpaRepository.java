@@ -13,7 +13,7 @@ public interface UserJpaRepository extends JpaRepository<User,Long> {
     Optional<User> findByEmailAndProvider(String email, String provider);
     Optional<User> findByProviderAndProviderIdAndUserActiveStatus(String provider, String providerId, Boolean userActiveStatus);
     Boolean existsByProviderAndProviderIdAndUserActiveStatus(String provider, String providerId, Boolean userActiveStatus);
-    boolean existsByNickname(String nickname);
+    boolean existsByNicknameAndIsOnboardingTrueAndIdNot(String nickname, Long id);
     boolean existsByNicknameAndIdNot(String nickname, Long id);
     boolean existsByIdAndUserActiveStatus(Long id, boolean userActiveStatus);
 }
