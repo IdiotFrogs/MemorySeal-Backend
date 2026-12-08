@@ -40,8 +40,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import static java.util.stream.Collectors.toList;
-
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -361,6 +359,19 @@ public class TimeCapsuleService {
         timeCapsuleJpaRepository.delete(timeCapsule);
     }
 
+    public TimeCapsuleStatus getTimeCapsuleStatus(Long capsuleId) {
+        Long currentUserId = getCurrentUserId();
 
+        boolean isContributor = contributorJpaRepository.existsByTimeCapsuleIdAndUserId(capsuleId, currentUserId);
+
+        if(!isContributor) {
+            throw new AuthException(ErrorCode.ACCESS_DENIED);
+        }
+
+        TimeCapsule timeCapsule = timeCapsuleJpaRepository.findById(capsuleId)
+                .orElseThrow(() -> new AuthException(ErrorCode.TIMECAPSULE_NOT_FOUND));
+
+        return timeCapsule.getTimeCapsuleStatus();
+    }
 
 }
