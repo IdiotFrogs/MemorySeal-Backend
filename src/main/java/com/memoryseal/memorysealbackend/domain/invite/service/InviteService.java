@@ -128,6 +128,10 @@ public class InviteService {
         TimeCapsule timeCapsule = timeCapsuleJpaRepository.findById(capsuleId)
                 .orElseThrow(() -> new AuthException(ErrorCode.TIMECAPSULE_NOT_FOUND));
 
+        if(timeCapsule.getTimeCapsuleStatus() != TimeCapsuleStatus.BEFOREBURIED) {
+            throw new AuthException(ErrorCode.ALREADY_BURIED);
+        }
+
         if(contributorJpaRepository.existsByTimeCapsuleIdAndUserId(capsuleId, currentUserId)) {
             throw new AuthException(ErrorCode.ALREADY_CONTRIBUTOR);
         }
