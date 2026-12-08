@@ -119,7 +119,7 @@ public class TimeCapsuleContentService {
             throw new AuthException(ErrorCode.ACCESS_DENIED);
         }
 
-        if(content.getTimeCapsule().getTimeCapsuleStatus() == TimeCapsuleStatus.BURIED) {
+        if(content.getTimeCapsule().getTimeCapsuleStatus() != TimeCapsuleStatus.BEFOREBURIED) {
             throw new AuthException(ErrorCode.ALREADY_BURIED);
         }
 
