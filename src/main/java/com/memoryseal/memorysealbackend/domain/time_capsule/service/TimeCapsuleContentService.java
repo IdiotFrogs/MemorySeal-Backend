@@ -114,6 +114,15 @@ public class TimeCapsuleContentService {
         TimeCapsuleContent content = contentJpaRepository.findById(contentId).orElseThrow(
                 () -> new AuthException(ErrorCode.CONTENT_NOT_FOUND)
         );
+
+        if(!content.getUser().getId().equals(getCurrentUserId())) {
+            throw new AuthException(ErrorCode.ACCESS_DENIED);
+        }
+
+        if(content.getTimeCapsule().getTimeCapsuleStatus() == TimeCapsuleStatus.BURIED) {
+            throw new AuthException(ErrorCode.ALREADY_BURIED);
+        }
+
         content.setContent(newContent);
         contentJpaRepository.save(content);
         return TimeCapsuleContentResDto.toDto(content);
