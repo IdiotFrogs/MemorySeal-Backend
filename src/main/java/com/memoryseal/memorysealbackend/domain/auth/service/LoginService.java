@@ -12,7 +12,6 @@ import com.memoryseal.memorysealbackend.domain.user.repository.UserJpaRepository
 import com.memoryseal.memorysealbackend.global.error.ErrorCode;
 import com.memoryseal.memorysealbackend.global.error.Exception.AuthException;
 import com.memoryseal.memorysealbackend.global.oauth.apple.AppleAuthClient;
-import com.memoryseal.memorysealbackend.global.oauth.apple.AppleProperties;
 import com.memoryseal.memorysealbackend.global.oauth.apple.AppleTokenResponse;
 import com.memoryseal.memorysealbackend.global.security.config.GoogleProperties;
 import com.memoryseal.memorysealbackend.global.security.jwt.GeneratedToken;
@@ -116,8 +115,6 @@ public class LoginService {
 
     @Transactional
     public String verifyAppleIdToken(String idTokenString, String authorizationCode) {
-        log.info("받은 idToken: {}", idTokenString);
-        log.info("받은 authCode: {}", authorizationCode);
         try {
             JWTClaimsSet claims = appleAuthClient.verifyIdToken(idTokenString);
             String email = claims.getStringClaim("email");
