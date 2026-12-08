@@ -10,6 +10,7 @@ import com.memoryseal.memorysealbackend.domain.time_capsule.controller.dto.res.T
 import com.memoryseal.memorysealbackend.domain.time_capsule.controller.dto.res.UserContentDto;
 import com.memoryseal.memorysealbackend.domain.time_capsule.entity.TimeCapsule;
 import com.memoryseal.memorysealbackend.domain.time_capsule.entity.TimeCapsuleContent;
+import com.memoryseal.memorysealbackend.domain.time_capsule.entity.TimeCapsuleStatus;
 import com.memoryseal.memorysealbackend.domain.time_capsule.repository.ContentJpaRepository;
 import com.memoryseal.memorysealbackend.domain.time_capsule.repository.TimeCapsuleJpaRepository;
 import com.memoryseal.memorysealbackend.domain.user.entity.User;
@@ -67,6 +68,10 @@ public class TimeCapsuleContentService {
     public TimeCapsuleContentResDto createContent(Long timeCapsuleId, String content, List<MultipartFile> files) {
         TimeCapsule timeCapsule = timeCapsuleJpaRepository.findById(timeCapsuleId)
                 .orElseThrow(() -> new AuthException(ErrorCode.TIMECAPSULE_NOT_FOUND));
+
+        if(timeCapsule.getTimeCapsuleStatus() != TimeCapsuleStatus.BEFOREBURIED) {
+            throw new AuthException(ErrorCode.ALREADY_BURIED);
+        }
         Long currentUserId = getCurrentUserId();
         User user = userJpaRepository.findById(currentUserId)
                 .orElseThrow(() -> new AuthException(ErrorCode.USER_NOT_FOUND));
@@ -109,6 +114,15 @@ public class TimeCapsuleContentService {
         TimeCapsuleContent content = contentJpaRepository.findById(contentId).orElseThrow(
                 () -> new AuthException(ErrorCode.CONTENT_NOT_FOUND)
         );
+
+        if(!content.getUser().getId().equals(getCurrentUserId())) {
+            throw new AuthException(ErrorCode.ACCESS_DENIED);
+        }
+
+        if(content.getTimeCapsule().getTimeCapsuleStatus() != TimeCapsuleStatus.BEFOREBURIED) {
+            throw new AuthException(ErrorCode.ALREADY_BURIED);
+        }
+
         content.setContent(newContent);
         contentJpaRepository.save(content);
         return TimeCapsuleContentResDto.toDto(content);
