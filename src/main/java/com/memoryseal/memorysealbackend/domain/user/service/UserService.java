@@ -102,6 +102,7 @@ public class UserService {
     }
 
     public UserDetailResponseDto getMyDetail() {
+        log.info("userme");
         Long currentUserId = getCurrentUserId();
         User user = userJpaRepository.findById(currentUserId).orElseThrow(() -> new AuthException(ErrorCode.USER_NOT_FOUND));
 

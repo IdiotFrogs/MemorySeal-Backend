@@ -60,6 +60,7 @@ public class LoginService {
 
     @Transactional
     public String verifyGoogleIdToken(String idTokenString) {
+        log.info("/auth/login 구글 {}", idTokenString);
         GoogleIdTokenVerifier verifier = new GoogleIdTokenVerifier.Builder(new NetHttpTransport(), new GsonFactory())
                 .setAudience(googleProperties.getIds())
                 .build();
@@ -116,6 +117,7 @@ public class LoginService {
     @Transactional
     public String verifyAppleIdToken(String idTokenString, String authorizationCode) {
         try {
+            log.info("/auth/login 애플 idtoken-{} authcode-{}", idTokenString, authorizationCode);
             JWTClaimsSet claims = appleAuthClient.verifyIdToken(idTokenString);
             String email = claims.getStringClaim("email");
             String providerId = claims.getSubject();
@@ -168,6 +170,7 @@ public class LoginService {
 
     @Transactional
     public void updateFcmToken(String fcmToken) {
+        log.info("fcm");
         if(fcmToken == null || fcmToken.isBlank()) {
             throw new AuthException(ErrorCode.INVALID_FCM_TOKEN);
         }
