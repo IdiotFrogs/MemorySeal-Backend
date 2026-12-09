@@ -185,6 +185,12 @@ public class TimeCapsuleContentService {
             throw new AuthException(ErrorCode.CONTENT_NOT_FOUND);
         }
 
+        boolean hasBuried = contents.stream()
+                .anyMatch(c -> c.getTimeCapsule().getTimeCapsuleStatus() != TimeCapsuleStatus.BEFOREBURIED);
+        if(hasBuried) {
+            throw new AuthException(ErrorCode.ALREADY_BURIED);
+        }
+
         // anyMatch는 하나라도 조건에 맞으면 true
         boolean hasUnauthorized = contents.stream()
                 .anyMatch(c -> !c.getUser().getId().equals(currentUserId));
