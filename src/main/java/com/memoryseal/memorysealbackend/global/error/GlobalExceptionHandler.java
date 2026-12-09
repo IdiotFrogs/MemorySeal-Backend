@@ -17,7 +17,7 @@ import org.springframework.web.multipart.MultipartException;
 public class GlobalExceptionHandler {
     @ExceptionHandler(AuthException.class)
     protected ResponseEntity<ErrorResponse> handleAuthException(AuthException e, HttpServletRequest request) {
-        log.error("AuthException: {}", e.getErrorCode(), request.getRequestURI());
+        log.error("AuthException: code={}, uri={}", e.getErrorCode(), request.getRequestURI());
         return ErrorResponse.toResponseEntity(e.getErrorCode(), request.getRequestURI());
     }
 
