@@ -181,6 +181,14 @@ public class TimeCapsuleContentService {
 
         List<TimeCapsuleContent> contents = contentJpaRepository.findAllById(contentIds);
 
+        // anyMatch는 하나라도 조건에 맞으면 true
+        boolean hasUnauthorized = contents.stream()
+                .anyMatch(c -> !c.getUser().getId().equals(currentUserId));
+
+        if(hasUnauthorized) {
+            throw new AuthException(ErrorCode.ACCESS_DENIED);
+        }
+
         if(contents.size() != contentIds.size()) {
             throw new AuthException(ErrorCode.CONTENT_NOT_FOUND);
         }
@@ -189,14 +197,6 @@ public class TimeCapsuleContentService {
                 .anyMatch(c -> c.getTimeCapsule().getTimeCapsuleStatus() != TimeCapsuleStatus.BEFOREBURIED);
         if(hasBuried) {
             throw new AuthException(ErrorCode.ALREADY_BURIED);
-        }
-
-        // anyMatch는 하나라도 조건에 맞으면 true
-        boolean hasUnauthorized = contents.stream()
-                .anyMatch(c -> !c.getUser().getId().equals(currentUserId));
-
-        if(hasUnauthorized) {
-            throw new AuthException(ErrorCode.ACCESS_DENIED);
         }
 
         if(fileIds != null && !fileIds.isEmpty()) {
