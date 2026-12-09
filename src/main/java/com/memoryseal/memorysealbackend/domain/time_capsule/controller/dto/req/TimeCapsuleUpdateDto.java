@@ -1,11 +1,14 @@
 package com.memoryseal.memorysealbackend.domain.time_capsule.controller.dto.req;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.memoryseal.memorysealbackend.domain.time_capsule.entity.TimeCapsule;
 import com.memoryseal.memorysealbackend.domain.time_capsule.entity.TimeCapsuleStatus;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDateTime;
 
@@ -13,17 +16,19 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Schema(
+        description = "타임캡슐 정보 수정 요청 DTO",
+        requiredProperties = {"title", "description", "openedAt"}
+)
 public class TimeCapsuleUpdateDto {
 
+    @Schema(description = "타임캡슐 제목")
     private String title;
 
-    private LocalDateTime buriedAt;
+    @Schema(description = "타임캡슐 내짜")
+    private String description;
 
-    private LocalDateTime openedAt;
 
-    private TimeCapsuleStatus timeCapsuleStatus;
-
-    private LocalDateTime updatedAt;
 
     public static TimeCapsuleUpdateDto toDto(TimeCapsule timeCapsule) {
         if (timeCapsule == null) {
@@ -31,10 +36,7 @@ public class TimeCapsuleUpdateDto {
         }else {
             return TimeCapsuleUpdateDto.builder()
                     .title(timeCapsule.getTitle())
-                    .buriedAt(timeCapsule.getBuriedAt())
-                    .openedAt(timeCapsule.getOpenedAt())
-                    .timeCapsuleStatus(timeCapsule.getTimeCapsuleStatus())
-                    .updatedAt(timeCapsule.getUpdatedAt())
+                    .description(timeCapsule.getDescription())
                     .build();
         }
     }
